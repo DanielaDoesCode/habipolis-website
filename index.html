@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habipolis - Real Estate Links</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 680px;
+            width: 100%;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Profile Section */
+        .profile {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            animation: scaleIn 0.5s ease 0.2s backwards;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .profile h1 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            animation: fadeIn 0.6s ease 0.3s backwards;
+        }
+
+        .profile p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            animation: fadeIn 0.6s ease 0.4s backwards;
+        }
+
+        /* Links Container */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .link-button {
+            background: white;
+            padding: 1.2rem 1.5rem;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .link-button:hover::before {
+            left: 100%;
+        }
+
+        .link-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .link-button:active {
+            transform: translateY(-2px);
+        }
+
+        .link-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Special button styles */
+        .link-contact {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        .link-contact:hover {
+            background: linear-gradient(135deg, #2980b9, #1f6391);
+        }
+
+        .link-properties {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+        }
+
+        .link-properties:hover {
+            background: linear-gradient(135deg, #27ae60, #1e8449);
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            animation: fadeIn 0.6s ease 0.8s backwards;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-link:hover {
+            background: white;
+            transform: translateY(-4px);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            animation: fadeIn 0.6s ease 1s backwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile h1 {
+                font-size: 1.5rem;
+            }
+
+            .profile p {
+                font-size: 1rem;
+            }
+
+            .link-button {
+                font-size: 1rem;
+                padding: 1rem 1.2rem;
+            }
+        }
+
+        /* Animation delays for staggered effect */
+        .link-button:nth-child(1) { animation: fadeIn 0.5s ease 0.5s backwards; }
+        .link-button:nth-child(2) { animation: fadeIn 0.5s ease 0.6s backwards; }
+        .link-button:nth-child(3) { animation: fadeIn 0.5s ease 0.7s backwards; }
+        .link-button:nth-child(4) { animation: fadeIn 0.5s ease 0.8s backwards; }
+        .link-button:nth-child(5) { animation: fadeIn 0.5s ease 0.9s backwards; }
+        .link-button:nth-child(6) { animation: fadeIn 0.5s ease 1s backwards; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Profile Section -->
+        <div class="profile">
+            <div class="profile-image">🏡</div>
+            <h1>Habipolis</h1>
+            <p>Your Dream Home Awaits</p>
+        </div>
+
+        <!-- Links -->
+        <div class="links">
+            <a href="tel:+15551234567" class="link-button link-contact">
+                <span class="link-icon">📞</span>
+                <span>Contact Us</span>
+            </a>
+
+            <a href="#properties" class="link-button link-properties">
+                <span class="link-icon">🏠</span>
+                <span>Browse Properties</span>
+            </a>
+
+            <a href="#schedule" class="link-button">
+                <span class="link-icon">📅</span>
+                <span>Schedule a Viewing</span>
+            </a>
+
+            <a href="#about" class="link-button">
+                <span class="link-icon">ℹ️</span>
+                <span>About Us</span>
+            </a>
+
+            <a href="mailto:info@habipolis.com" class="link-button">
+                <span class="link-icon">✉️</span>
+                <span>Email Us</span>
+            </a>
+
+            <a href="#newsletter" class="link-button">
+                <span class="link-icon">📰</span>
+                <span>Subscribe to Newsletter</span>
+            </a>
+        </div>
+
+        <!-- Social Links -->
+        <div class="social-links">
+            <a href="#instagram" class="social-link">📷</a>
+            <a href="#facebook" class="social-link">👍</a>
+            <a href="#twitter" class="social-link">🐦</a>
+            <a href="#linkedin" class="social-link">💼</a>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; 2026 Habipolis Real Estate</p>
+            <p>Building dreams, one home at a time</p>
+        </div>
+    </div>
+
+    <script>
+        // Add click handlers for demonstration
+        document.querySelectorAll('.link-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const linkText = this.querySelector('span:last-child').textContent;
+                    alert(`Navigating to: ${linkText}`);
+                }
+            });
+        });
+
+        document.querySelectorAll('.social-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Social media link clicked!');
+            });
+        });
+    </script>
+</body>
+</html>
